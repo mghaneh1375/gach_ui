@@ -12,6 +12,9 @@ function Create(props) {
   const [title, setTitle] = useState(
     props.item !== undefined ? props.item.title : '',
   );
+  const [digest, setDigest] = useState(
+    props.item !== undefined ? props.item.digest : '',
+  );
   const [description, setDescription] = useState(
     props.item !== undefined ? props.item.description : '',
   );
@@ -34,6 +37,15 @@ function Create(props) {
               subText={commonTranslate.title}
             />
           </PhoneView>
+
+          <JustBottomBorderTextInput
+            value={digest}
+            onChangeText={e => setDigest(e)}
+            placeholder={props.digest}
+            subText={'متن معرفی خلاصه'}
+            multiline={true}
+          />
+
           <PhoneView>
             <CKEditor
               editor={ClassicEditor}
@@ -59,11 +71,13 @@ function Create(props) {
                 res = await editCoueseIntroduction(props.item.id, props.token, {
                   title: title,
                   description: description,
+                  digest: digest,
                 });
               } else {
                 res = await createCourseIntroduction(props.token, {
                   title: title,
                   description: description,
+                  digest: digest,
                 });
               }
               props.setLoading(false);
@@ -71,6 +85,7 @@ function Create(props) {
                 props.afterFunc({
                   title: title,
                   description: description,
+                  digest: digest,
                   id: props.item !== undefined ? props.item.id : res,
                 });
                 props.setMode('list');
