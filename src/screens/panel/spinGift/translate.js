@@ -1,0 +1,26 @@
+const Translate = {
+  selectGift: 'انتخاب جایزه',
+  giftType: 'نوع جایزه',
+  amount: 'مقدار جایزه',
+  probability: 'احتمال',
+  library: 'کتابخانه',
+  class: 'کلاس و همایش',
+  psychology: 'آزمون‌های روان شناسی',
+  useItem: 'مورد استفاده',
+  maxCut: 'حداکثر تعداد برش\u200cها',
+  typeOffCode: 'نوع  تخفیف',
+  percent: 'درصدی',
+  values: 'مقداری',
+  siteApp: 'سایت / اپ',
+  site: 'سایت',
+  app: 'اپ',
+  launchDates: 'تاریخ‌های اجرا :',
+  personalQuiz: 'ازمون‌های شخصی',
+  gachQuiz: 'آزمون‌های گچ',
+  content: 'دوره‌های آموزشی',
+  counseling: 'مشاوره',
+  newDate: 'تاریخ جدید',
+  reminder: 'تعداد باقی مانده',
+};
+
+export default Translate;

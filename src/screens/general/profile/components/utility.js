@@ -1,0 +1,147 @@
+import {routes} from '@/api/apiRoutes';
+import {fetchUser, removeAuthCache, setCacheItem} from '@/api/user';
+import {generalRequest} from '@/api/utility';
+import {Device} from '@/models/device';
+import {getDevice, showSuccess} from '@/services/utility';
+import commonTranslator from '@/translator/common';
+import translator from '../translate';
+const changePassMandatoryFields = ['oldPass', 'newPass', 'confirmNewPass'];
+const changeUsernameMandatoryFields = ['username', 'mode'];
+const changeInfoMandatoryFields = [
+  'firstName',
+  'lastName',
+  'cityId',
+  'NID',
+  'sex',
+];
+export const changePass = async (
+  setLoading,
+  token,
+  navigate,
+  userId,
+  oldPass,
+  pass,
+  rpass,
+) => {
+  setLoading(true);
+  const res = await generalRequest(
+    userId !== undefined ? routes.changePass + userId : routes.changePass,
+    'post',
+    {
+      oldPass: oldPass,
+      newPass: pass,
+      confirmNewPass: rpass,
+    },
+    undefined,
+    token,
+    changePassMandatoryFields,
+  );
+  setLoading(false);
+  if (res) {
+    if (userId === undefined) {
+      showSuccess(translator.changePassSuccessfully);
+      removeAuthCache();
+      const isApp = getDevice().indexOf(Device.App) !== -1;
+      setTimeout(function () {
+        navigate(isApp ? 'Login' : '/login');
+      }, 2000);
+    } else showSuccess(commonTranslator.success);
+  }
+};
+export const changeUsername = async (
+  setLoading,
+  token,
+  userId,
+  mode,
+  newUsername,
+) => {
+  setLoading(true);
+  const res = await generalRequest(
+    userId !== undefined
+      ? routes.updateUsername + userId
+      : routes.updateUsername,
+    'post',
+    {
+      mode: mode,
+      username: newUsername,
+    },
+    userId === undefined ? ['token', 'reminder'] : undefined,
+    token,
+    changeUsernameMandatoryFields,
+  );
+  setLoading(false);
+  return res;
+};
+export const fetchAvatars = async (setLoading, token) => {
+  setLoading(true);
+  const res = await generalRequest(
+    routes.fetchAllAvatars,
+    'get',
+    undefined,
+    'data',
+    token,
+  );
+  setLoading(false);
+  return res;
+};
+export const updateUserPic = async (
+  newFilename,
+  isAdmin,
+  user,
+  passedUser,
+  setUser,
+) => {
+  if (user === undefined || isAdmin) return;
+  const u = user;
+  u.pic = newFilename;
+  const newUserModel = passedUser;
+  newUserModel.user = u;
+  await setCacheItem('user', JSON.stringify(newUserModel));
+  setUser(newUserModel);
+};
+export const getPreRequirements = async () => {
+  return Promise.all([
+    generalRequest(routes.fetchState, 'get', undefined, 'data'),
+    generalRequest(routes.fetchGrades, 'get', undefined, 'data'),
+    generalRequest(routes.fetchBranches, 'get', undefined, 'data'),
+    generalRequest(routes.fetchSchoolsDigest, 'get', undefined, 'data'),
+  ]).then(res => {
+    return res;
+  });
+};
+export const updateInfo = async (setLoading, token, userId, data) => {
+  setLoading(true);
+  try {
+    const res = await generalRequest(
+      userId !== undefined ? routes.updateInfo + userId : routes.updateInfo,
+      'post',
+      data,
+      undefined,
+      token,
+      changeInfoMandatoryFields,
+    );
+    if (res !== null) {
+      if (userId === undefined) {
+        setCacheItem('user', undefined);
+        fetchUser(token, user => {
+          setLoading(false);
+          showSuccess(commonTranslator.success);
+        });
+      } else {
+        setLoading(false);
+        showSuccess(commonTranslator.success);
+      }
+    } else setLoading(false);
+  } catch (e) {
+    setLoading(false);
+  }
+};
+export const updateForm = async (token, userId, data) => {
+  return await generalRequest(
+    userId !== undefined ? routes.sendRoleForm + userId : routes.sendRoleForm,
+    'post',
+    data,
+    undefined,
+    token,
+  );
+};
