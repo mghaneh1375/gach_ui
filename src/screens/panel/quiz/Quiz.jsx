@@ -136,7 +136,7 @@ const Quiz = props => {
             setLoading={setLoading}
             setMode={setMode}
             token={props.token}
-            quizMode={params.mode}
+            quizMode={'irysc'}
             quizId={params.quizId}
             quizName={params.quizName}
           />
@@ -147,7 +147,7 @@ const Quiz = props => {
             user={props.user}
             setMode={setMode}
             token={props.token}
-            quizMode={params.mode}
+            quizMode={'irysc'}
             quizId={params.quizId}
             studentId={params.studentId}
           />
@@ -158,7 +158,7 @@ const Quiz = props => {
             user={props.user}
             setMode={setMode}
             token={props.token}
-            quizMode={params.mode}
+            quizMode={'irysc'}
             quizId={params.quizId}
             studentId={params.studentId}
             navigate={navigate}

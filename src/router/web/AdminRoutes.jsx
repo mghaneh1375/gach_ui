@@ -3,6 +3,11 @@ import WebStructue from '../../screens/WebStructure.jsx';
 
 const AdminRoutes = [
   <Route
+    key="admin/psychology"
+    path="admin/psychology"
+    element={<WebStructue page="adminPsychology" />}
+  />,
+  <Route
     key={'admin/stats/general'}
     path="admin/stats/general"
     element={<WebStructue page="generalStats" />}
@@ -83,6 +88,21 @@ const AdminRoutes = [
     key="/admin/consultants/:mode"
     path="/admin/consultants/:mode"
     element={<WebStructue page="consultants" />}
+  />,
+  <Route
+    key="/admin/video/list"
+    path="/admin/video/list"
+    element={<WebStructue page="video" />}
+  />,
+  <Route
+    key="/admin/video/total-stats"
+    path="/admin/video/total-stats"
+    element={<WebStructue page="videosTotalStats" />}
+  />,
+  <Route
+    key="/admin/video/report"
+    path="/admin/video/report"
+    element={<WebStructue page="videoReport" />}
   />,
 ];
 

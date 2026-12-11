@@ -11,7 +11,7 @@ import {routes} from '@/api/apiRoutes';
 import {dispatchQuizContext, quizContext} from './Context.jsx';
 import {addFile, getTags, removeFile} from './utility';
 import {useFilePicker} from 'use-file-picker';
-import {showSuccess} from '@/services/utility';
+import {showError, showSuccess} from '@/services/utility';
 const CreateQuiz = props => {
   const useGlobalState = () => [
     React.useContext(quizContext),
@@ -20,7 +20,7 @@ const CreateQuiz = props => {
   const [state, dispatch] = useGlobalState();
   const backToList = React.useCallback(() => {
     props.setMode('list');
-  }, [props]);
+  }, [props.setMode]);
   React.useEffect(() => {
     if (props.editMode === undefined || !props.editMode) return;
     if (state.selectedQuiz === undefined) {
@@ -68,9 +68,9 @@ const CreateQuiz = props => {
   const [isRigstrable, setIsRigstrable] = useState(true);
   const [isUploadable, setIsUploadable] = useState(true);
   const [isQRNeeded, setIsQRNeeded] = useState(false);
-  const [len, setLen] = useState(props.editMode ? state.selectedQuiz.len : '');
+  const [len, setLen] = useState(props.editMode ? state.selectedQuiz?.len : '');
   const [lenMode, setLenMode] = useState(
-    props.editMode ? state.selectedQuiz.lenMode : 'question',
+    props.editMode ? state.selectedQuiz?.lenMode : 'question',
   );
   const [priority, setPriority] = useState();
   const [launchMode, setLaunchMode] = useState();
@@ -120,9 +120,8 @@ const CreateQuiz = props => {
       if (element !== filename) tmp.push(element);
     });
     setAttaches(tmp);
-    state.selectedQuiz.attaches = tmp;
     dispatch({
-      selectedQuiz: state.selectedQuiz,
+      selectedQuiz: {...state.selectedQuiz, attaches: tmp},
       needUpdate: true,
     });
   };
@@ -144,7 +143,9 @@ const CreateQuiz = props => {
       setIsWorking(false);
     });
   }, [props, dispatch, state.tags, isWorking]);
+  const submitting = React.useRef(false);
   const submit = async () => {
+    if (submitting.current) return;
     let data = {};
     if (kind === 'tashrihi') {
       data = {
@@ -199,7 +200,9 @@ const CreateQuiz = props => {
         data.kind = kind;
       }
     }
+    submitting.current = true;
     props.setLoading(true);
+    try {
     const result = await CallAPI(
       data,
       props.editMode
@@ -209,7 +212,7 @@ const CreateQuiz = props => {
       props.quizGeneralMode,
       kind !== undefined && kind === 'tashrihi' ? 'tashrihi' : undefined,
     );
-    if (result !== null) {
+    if (result != null) {
       const quizId = props.editMode ? state.selectedQuiz.id : result.id;
       if (filesContent.length > 0) {
         const files = [];
@@ -222,7 +225,7 @@ const CreateQuiz = props => {
           );
           if (fileRes !== null && fileRes !== undefined) files.push(fileRes);
         }
-        if (props.editMode) data.attaches = files;
+        if (props.editMode) data.attaches = [...(state.selectedQuiz.attaches || []), ...files];
         else result.attaches = files;
         props.setLoading(false);
       } else {
@@ -232,19 +235,20 @@ const CreateQuiz = props => {
       if (props.editMode) {
         data.id = state.selectedQuiz.id;
         dispatch({
-          selectedQuiz: data,
-          needUpdate: true,
+          savedQuiz: {...state.selectedQuiz, ...result, attaches: data.attaches ?? result.attaches},
         });
       } else {
-        const allQuizzes = state.quizzes;
-        allQuizzes.unshift(result);
-        dispatch({
-          quizzes: allQuizzes,
-        });
+        dispatch(current => ({quizzes: [result, ...(current.quizzes || [])]}));
       }
       showSuccess();
       backToList();
     } else props.setLoading(false);
+    } catch (failure) {
+      showError(commonTranslator.opErr);
+    } finally {
+      submitting.current = false;
+      props.setLoading(false);
+    }
   };
   return (
     <MyView>

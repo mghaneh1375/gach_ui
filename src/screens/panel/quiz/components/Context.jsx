@@ -12,83 +12,54 @@ const defaultGlobalState = {
 export const quizContext = React.createContext(defaultGlobalState);
 export const dispatchQuizContext = React.createContext(undefined);
 
+const detailFields = ['questions', 'students', 'answer_sheet', 'answer_sheets', 'allKarname', 'ranking',
+  'cityReport', 'stateReport', 'genderReport', 'schoolReport', 'participantReport', 'karnameReport', 'A1Report'];
+
+export const quizReducer = (state, action) => {
+  const {savedQuiz, ...changes} = typeof action === 'function' ? action(state) : action;
+  const next = {...state, ...changes};
+  if (changes.selectedQuiz) next.selectedQuiz = {...changes.selectedQuiz};
+  if (savedQuiz) {
+    const summary = {...savedQuiz};
+    detailFields.forEach(key => delete summary[key]);
+    const sameQuiz = quiz => quiz?.id === summary.id &&
+      (!quiz.generalMode || !summary.generalMode || quiz.generalMode === summary.generalMode);
+    next.quizzes = next.quizzes?.map(quiz => sameQuiz(quiz) ? {...quiz, ...summary} : quiz);
+    if (sameQuiz(next.selectedQuiz)) next.selectedQuiz = {...next.selectedQuiz, ...summary};
+    next.needUpdate = false;
+  }
+  if (next.needUpdate && next.selectedQuiz && next.quizzes) {
+    const summary = {...next.selectedQuiz};
+    detailFields.forEach(key => delete summary[key]);
+    next.quizzes = next.quizzes.map(quiz => quiz.id === summary.id &&
+      (!quiz.generalMode || !summary.generalMode || quiz.generalMode === summary.generalMode)
+      ? {...quiz, ...summary} : quiz);
+    next.needUpdate = false;
+  }
+  return next;
+};
+
 export const QuizProvider = ({children}) => {
   const [state, dispatch] = React.useReducer(
-    (state, newValue) => ({...state, ...newValue}),
+    quizReducer,
     defaultGlobalState,
   );
 
-  const sorting = React.useCallback(() => {
-    function compare(a, b) {
-      if (a.no < b.no) {
-        return -1;
-      }
-      if (a.no > b.no) {
-        return 1;
-      }
-      return 0;
-    }
-
-    const wantedQuestion = state.selectedQuiz.questions.find(
-      elem => elem.id === state.selectedQuestionId,
-    );
-    const oldQNo = wantedQuestion.no;
-    if (oldQNo === state.newWantedNo) return;
-    let newQuestions;
-    if (oldQNo < state.newWantedNo) {
-      newQuestions = state.selectedQuiz.questions.map(elem => {
-        if (elem.no > oldQNo && elem.no <= state.newWantedNo) {
-          elem.no = elem.no - 1;
-        }
-        return elem;
-      });
-    } else {
-      newQuestions = state.selectedQuiz.questions.map(elem => {
-        if (elem.no < oldQNo && elem.no >= state.newWantedNo) {
-          elem.no = elem.no + 1;
-        }
-        return elem;
-      });
-    }
-
-    wantedQuestion.no = state.newWantedNo;
-
-    newQuestions.sort(compare);
-    state.selectedQuiz.questions = newQuestions;
-    dispatch({
-      needSorting: false,
-      selectedQuiz: state.selectedQuiz,
-      needUpdate: true,
-    });
-  }, [state.selectedQuestionId, state.selectedQuiz, state.newWantedNo]);
-
   React.useEffect(() => {
-    if (state.needSorting === undefined || !state.needSorting) return;
-    sorting();
-  }, [state.needSorting, sorting]);
-
-  React.useEffect(() => {
-    if (
-      !state.needUpdate ||
-      state.quizzes === undefined ||
-      state.selectedQuiz === undefined
-    )
-      return;
-
-    dispatch({needUpdate: false});
-    const updateQuiz = () => {
-      dispatch({
-        quizzes: state.quizzes.map(elem => {
-          if (elem.id !== state.selectedQuiz.id) return elem;
-          return state.selectedQuiz;
-        }),
-      });
-    };
-
-    if (state.selectedQuiz === undefined) return;
-
-    updateQuiz();
-  }, [state.selectedQuiz, state.quizzes, state.needUpdate, dispatch]);
+    if (!state.needSorting) return;
+    const questions = state.selectedQuiz?.questions;
+    const question = questions?.find(item => item.id === state.selectedQuestionId);
+    if (!question) { dispatch({needSorting: false}); return; }
+    const oldNo = question.no;
+    const newNo = state.newWantedNo;
+    const reordered = questions.map(item => {
+      if (item.id === question.id) return {...item, no: newNo};
+      if (oldNo < newNo && item.no > oldNo && item.no <= newNo) return {...item, no: item.no - 1};
+      if (oldNo > newNo && item.no < oldNo && item.no >= newNo) return {...item, no: item.no + 1};
+      return item;
+    }).sort((a, b) => a.no - b.no);
+    dispatch({needSorting: false, selectedQuiz: {...state.selectedQuiz, questions: reordered}, needUpdate: true});
+  }, [state.needSorting, state.selectedQuestionId, state.selectedQuiz, state.newWantedNo]);
 
   return (
     <quizContext.Provider value={state}>

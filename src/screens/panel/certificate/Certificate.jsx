@@ -7,6 +7,7 @@ import Create from './create/Create.jsx';
 import AddStudent from './addStudent/AddStudent.jsx';
 import {getCertificates} from './utility';
 import Students from './students/List.jsx';
+import AddBatchStudents from './addStudent/AddBatchStudents.jsx';
 const Certificate = props => {
   const navigate = props.navigate;
   const useGlobalState = () => [React.useContext(dispatchStateContext)];
@@ -73,6 +74,14 @@ const Certificate = props => {
       )}
       {mode === 'addStudent' && (
         <AddStudent
+          setMode={setMode}
+          setLoading={setLoading}
+          selectedCertificate={selectedCertificate}
+          token={props.token}
+        />
+      )}
+      {mode === 'addBatchStudent' && (
+        <AddBatchStudents
           setMode={setMode}
           setLoading={setLoading}
           selectedCertificate={selectedCertificate}

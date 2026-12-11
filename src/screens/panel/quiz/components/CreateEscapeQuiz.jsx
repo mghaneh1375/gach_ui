@@ -29,7 +29,7 @@ const CreateEscapeQuiz = props => {
   const [state, dispatch] = useGlobalState();
   const backToList = React.useCallback(() => {
     props.setMode('list');
-  }, [props]);
+  }, [props.setMode]);
   React.useEffect(() => {
     if (props.editMode === undefined || !props.editMode) return;
     if (state.selectedQuiz === undefined) {
@@ -99,9 +99,8 @@ const CreateEscapeQuiz = props => {
       if (element !== filename) tmp.push(element);
     });
     setAttaches(tmp);
-    state.selectedQuiz.attaches = tmp;
     dispatch({
-      selectedQuiz: state.selectedQuiz,
+      selectedQuiz: {...state.selectedQuiz, attaches: tmp},
       needUpdate: true,
     });
   };
@@ -123,7 +122,9 @@ const CreateEscapeQuiz = props => {
       setIsWorking(false);
     });
   }, [props, dispatch, state.tags, isWorking]);
+  const submitting = React.useRef(false);
   const submit = async () => {
+    if (submitting.current) return;
     let data = {};
     data = {
       title: name,
@@ -142,7 +143,9 @@ const CreateEscapeQuiz = props => {
       maxTry: maxTry,
     };
     if (endRegistry !== undefined) data.endRegistry = endRegistry;
+    submitting.current = true;
     props.setLoading(true);
+    try {
     const result = await CallAPI(
       data,
       props.editMode
@@ -152,7 +155,7 @@ const CreateEscapeQuiz = props => {
       'escape',
       undefined,
     );
-    if (result !== null) {
+    if (result != null) {
       const quizId = props.editMode ? state.selectedQuiz.id : result.id;
       if (filesContent.length > 0) {
         const files = [];
@@ -165,7 +168,7 @@ const CreateEscapeQuiz = props => {
           );
           if (fileRes !== null && fileRes !== undefined) files.push(fileRes);
         }
-        result.attaches = files;
+        result.attaches = [...(result.attaches || []), ...files];
         props.setLoading(false);
       } else {
         if (props.editMode) result.attaches = state.selectedQuiz.attaches;
@@ -173,19 +176,20 @@ const CreateEscapeQuiz = props => {
       }
       if (props.editMode) {
         dispatch({
-          selectedQuiz: result,
-          needUpdate: true,
+          savedQuiz: result,
         });
       } else {
-        const allQuizzes = state.quizzes;
-        allQuizzes.unshift(result);
-        dispatch({
-          quizzes: allQuizzes,
-        });
+        dispatch(current => ({quizzes: [result, ...(current.quizzes || [])]}));
       }
       showSuccess();
       backToList();
     } else props.setLoading(false);
+    } catch (failure) {
+      showError(commonTranslator.opErr);
+    } finally {
+      submitting.current = false;
+      props.setLoading(false);
+    }
   };
   return (
     <MyView>

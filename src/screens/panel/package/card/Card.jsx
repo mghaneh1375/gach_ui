@@ -179,7 +179,9 @@ function Card(props) {
               text={'کپی کردن لینک'}
               onPress={() => {
                 navigator.clipboard.writeText(
-                  BASE_SITE_NAME + 'buy/package/' + props.package.id,
+                  BASE_SITE_NAME +
+                    'buy/quiz-package/' +
+                    props.package.title.replaceAll(' ', '_'),
                 );
                 showSuccess('لینک کپی شد!');
               }}

@@ -8,12 +8,7 @@ import Header from '../components/web/largeScreen/header/Header.jsx';
 import Logo from '../components/web/largeScreen/header/Logo.jsx';
 import Menu from '../components/web/largeScreen/header/Menu.jsx';
 import Navbar from '../components/web/Navbar.jsx';
-import {
-  getToday,
-  isUserAdmin,
-  isUserAdvisor,
-  isUserEditorAccess,
-} from '../services/utility';
+import {getToday, isUserAdmin, isUserEditorAccess} from '../services/utility';
 import {
   LargeContentConianerStyle,
   MinFullHeightView,
@@ -21,7 +16,6 @@ import {
   PhoneContentConianerStyle,
   PhoneContentConianerStyle2,
 } from '../styles/CommonComponents.jsx';
-const Home = lazy(() => import('./general/home/Home.jsx'));
 const Login = lazy(() => import('./general/login/Login.jsx'));
 const WebLogin = lazy(() => import('./general/login/web/Login'));
 const WebProfile = lazy(() => import('./general/profile/web/Profile'));
@@ -46,23 +40,17 @@ const Package = lazy(() => import('./panel/package/Package'));
 const Subject = lazy(() => import('./panel/basic/subject/Subject'));
 const Certificate = lazy(() => import('./panel/certificate/Certificate'));
 const Ticket = lazy(() => import('./panel/ticket/Ticket'));
-const Dashboard = lazy(() => import('./studentPanel/dashboard/Dashboard'));
-
-const AdvisorDashboard = lazy(() =>
-  import('./advisorPanel/dashboard/Dashboard'),
-);
 
 const Ticketstd = lazy(() => import('./studentPanel/ticket/Ticket'));
 const Author = lazy(() => import('./panel/users/author/Author'));
 const SpinGift = lazy(() => import('./panel/spinGift/SpinGift'));
-const Psychology = lazy(() => import('./panel/psychology/Psychology'));
 const SelectGift = lazy(() =>
   import('./panel/spinGift/components/selectGift/SelectGift'),
 );
 const ConfigGift = lazy(() =>
   import('./panel/spinGift/components/configGift/ConfigGift'),
 );
-const SchoolUsers = lazy(() => import('./agentPanel/schools/Schools.jsx'));
+
 const AcceptInvite = lazy(() => import('./singlePages/AcceptInvite'));
 const Teachers = lazy(() => import('./teacher/teachers/Teachers'));
 const TarazLevels = lazy(() =>
@@ -75,22 +63,14 @@ const MyIRYSCQuizzes = lazy(() =>
 const MyCustomQuizzes = lazy(() =>
   import('./studentPanel/myQuizzes/custom/MyQuizzes'),
 );
-const MySchoolQuizzes = lazy(() => import('./schoolPanel/myQuizzes/MyQuizzes'));
 const Transaction = lazy(() => import('./panel/transaction/Transaction'));
 const ChargeAccount = lazy(() =>
   import('./studentPanel/chargeAccount/ChargeAccount'),
 );
 const RunQuiz = lazy(() => import('./studentPanel/runQuiz/RunQuiz'));
 const MyOffs = lazy(() => import('./studentPanel/myOffs/MyOffs'));
-const ManageStudents = lazy(() =>
-  import('./schoolPanel/manageStudents/ManageStudents'),
-);
-const ManageTeachers = lazy(() =>
-  import('./schoolPanel/manageTeachers/ManageTeachers'),
-);
-const Invoice = lazy(() => import('./schoolPanel/invoice/Invoice'));
+
 const RankingList = lazy(() => import('./general/rankingList/RankingList'));
-const MakeQuiz = lazy(() => import('./studentPanel/makeQuiz/MakeQuiz'));
 const History = lazy(() => import('./studentPanel/history/History'));
 const OpenQuiz = lazy(() => import('./panel/quiz/OpenQuiz'));
 const Content = lazy(() => import('./panel/content/Content'));
@@ -98,9 +78,8 @@ const Missed = lazy(() => import('./panel/content/missed/Missed.jsx'));
 const ShowRecp = lazy(() => import('./studentPanel/recp/ShowRecp'));
 const Packages = lazy(() => import('./general/packages/Packages'));
 const FAQ = lazy(() => import('./panel/content/faq/FAQ.jsx'));
-const Video = lazy(() => import('./panel/Video'));
-const CheckCert = lazy(() => import('./general/checkCert/CheckCert'));
-const MyCerts = lazy(() => import('./general/checkCert/MyCerts'));
+const VideoTest = lazy(() => import('./panel/Video'));
+
 const Seo = lazy(() => import('./panel/content/seo/Seo'));
 const CopySessions = lazy(() => import('./panel/content/copy/Copy'));
 const ContentsTeachers = lazy(() =>
@@ -115,38 +94,10 @@ import {routes} from '../api/apiRoutes';
 import {generalRequest} from '../api/utility.js';
 import AdminWebStructue from './AdminWebStructure.jsx';
 
-const ShowScheduleByUrlForStudent = lazy(() =>
-  import('./advisorPanel/schedule/components/ShowScheduleByUrlForStudent.jsx'),
-);
-const ShowScheduleByUrlForAdvisor = lazy(() =>
-  import('./advisorPanel/schedule/components/ShowScheduleByUrlForAdvisor.jsx'),
-);
-const MyAdvisorHistory = lazy(() =>
-  import('./studentPanel/advisor/myAdvisor/MyAdvisorHistory'),
-);
-
-const TeachSchedules = lazy(() => import('./panel/teach/schedules/Schedules'));
-const TeacherProfile = lazy(() =>
-  import('./advisorPanel/profile/TeacherProfile'),
-);
 const StudentProfile = lazy(() =>
   import('./studentPanel/profile/StudentProfile'),
 );
-const MyTeachSchedule = lazy(() =>
-  import('./advisorPanel/teach/schedule/MyTeachSchedule'),
-);
-const MyTeachTransactions = lazy(() =>
-  import('./advisorPanel/teach/transaction/MyTeachTransactions'),
-);
-const MyTeachRequests = lazy(() =>
-  import('./advisorPanel/teach/requests/MyTeachRequests'),
-);
-const MyScheduleRequests = lazy(() =>
-  import('./studentPanel/teach/myScheduleRequests/MyScheduleRequests'),
-);
-const MyTeachClasses = lazy(() =>
-  import('./studentPanel/teach/myClasses/MyClasses'),
-);
+
 const Report = lazy(() => import('./panel/spinGift/components/report/Report'));
 const AllComments = lazy(() => import('./panel/comment/Comment'));
 const SessionDetail = lazy(() =>
@@ -167,24 +118,15 @@ const MyComments = lazy(() => import('./studentPanel/comment/MyComments'));
 const CommentsAboutMe = lazy(() =>
   import('./studentPanel/comment/CommentsAboutMe'),
 );
-const Advisors = lazy(() => import('./general/advisors/Advisors'));
-const AdvisorsBeforeLogin = lazy(() =>
-  import('./general/advisors/AdvisorsBeforeLogin'),
-);
-const AllTeachers = lazy(() => import('./general/teachers/Teachers'));
+
 const RequestLogsForAdvisors = lazy(() =>
   import('./studentPanel/requestLogsForAdvisors/RequestLogsForAdvisors'),
 );
-const MyRequests = lazy(() => import('./advisorPanel/myRequests/MyRequests'));
-const MyAdvisor = lazy(() =>
-  import('./studentPanel/advisor/myAdvisor/MyAdvisor'),
-);
+
 const StudentEducationalHistory = lazy(() =>
   import('./panel/studentEducationalHistory/StudentEducationalHistory'),
 );
-const MyHWs = lazy(() => import('./schoolPanel/myHWs/MyHWs'));
-const StudentHWs = lazy(() => import('./studentPanel/myQuizzes/hw/MyHWs'));
-const DoHW = lazy(() => import('./studentPanel/myQuizzes/doHW/DoHW.jsx'));
+
 const OnlineStanding = lazy(() => import('./panel/quiz/OnlineStanding'));
 const BuyOnlineStanding = lazy(() => import('./general/buy/BuyOnlineStanding'));
 const EscapeQuiz = lazy(() => import('./panel/quiz/EscapeQuiz'));
@@ -195,10 +137,10 @@ const AllTeachTransactions = lazy(() =>
 const RunOnlineStandingQuiz = lazy(() =>
   import('./studentPanel/runOnlineStandingQuiz/RunOnlineStandingQuiz'),
 );
-const ExamTags = lazy(() => import('./panel/consultants/ExamTags'));
-const MyLifeStyle = lazy(() =>
-  import('./studentPanel/myLifeStyle/MyLifeStyle.jsx'),
+const PsychologyExams = lazy(() =>
+  import('./panel/psychology/PsychologyExams'),
 );
+const ExamTags = lazy(() => import('./panel/consultants/ExamTags'));
 const RunEscapeQuiz = lazy(() =>
   import('./studentPanel/runEscapeQuiz/RunEscapeQuiz'),
 );
@@ -208,15 +150,14 @@ const Badges = lazy(() => import('./panel/badge/Badge'));
 const PublicBadges = lazy(() => import('./general/badge/Badge'));
 const Points = lazy(() => import('./panel/point/Point'));
 const Levels = lazy(() => import('./panel/level/Level'));
+const Videos = lazy(() => import('./panel/video/Video'));
+const VideosTotalStats = lazy(() => import('./panel/video/TotalStats'));
+const VideoReport = lazy(() => import('./panel/video/Report'));
 const DailyAdv = lazy(() => import('./panel/dailyAdv/DailyAdv'));
-const MyFinancePlans = lazy(() =>
-  import('./advisorPanel/myFinancePlans/MyFinancePlans'),
-);
 const ChatRoom = lazy(() => import('./studentPanel/chat/ChatRoom'));
 const ProfileConfig = lazy(() =>
   import('./studentPanel/profileConfig/ProfileConfig'),
 );
-const Schedule = lazy(() => import('./advisorPanel/schedule/Schedule'));
 const Progress = lazy(() => import('./advisorPanel/progress/Progress'));
 const Shop = lazy(() => import('./panel/config/configuration/Shop'));
 const SettlementRequests = lazy(() =>
@@ -417,13 +358,6 @@ const WebStructue = props => {
                       ? PhoneContentConianerStyle2
                       : PhoneContentConianerStyle
                   }>
-                  {props.page === 'home' && (
-                    <Home
-                      isRightMenuVisible={state.isRightMenuVisible}
-                      navigate={navigate}
-                    />
-                  )}
-                  {/* {props.page === 'home' && <Gift navigate={navigate} />} */}
                   {props.page === 'profile' && !state.isInPhone && (
                     <WebProfile
                       token={state.token}
@@ -431,23 +365,10 @@ const WebStructue = props => {
                       navigate={navigate}
                     />
                   )}
-                  {props.page === 'dashboard' &&
-                    !isUserAdmin(state.user) &&
-                    !isUserAdvisor(state.user) && (
-                      <Dashboard
-                        token={state.token}
-                        user={state.user}
-                        navigate={navigate}
-                      />
-                    )}
                   <AdminWebStructue
                     page={props.page}
                     isUserAdmin={isUserAdmin(state.user)}
                   />
-
-                  {props.page === 'dashboard' && isUserAdvisor(state.user) && (
-                    <AdvisorDashboard />
-                  )}
 
                   {props.page === 'generalStats' && (
                     <GeneralStats navigate={navigate} />
@@ -470,9 +391,6 @@ const WebStructue = props => {
                   {props.page === 'allComments' && (
                     <AllComments navigate={navigate} />
                   )}
-                  {props.page === 'historyOfMyAdvisor' && (
-                    <MyAdvisorHistory navigate={navigate} />
-                  )}
                   {props.page === 'myComments' && (
                     <MyComments navigate={navigate} />
                   )}
@@ -482,33 +400,13 @@ const WebStructue = props => {
                   {props.page === 'allTeachTransactions' && (
                     <AllTeachTransactions navigate={navigate} />
                   )}
-                  {props.page === 'teacherProfile' && (
-                    <TeacherProfile navigate={navigate} />
-                  )}
                   {props.page === 'studentProfile' && (
                     <StudentProfile navigate={navigate} />
                   )}
                   {props.page === 'notif' && (
                     <SingleNotif navigate={navigate} />
                   )}
-                  {props.page === 'showSchedule' && (
-                    <ShowScheduleByUrlForStudent />
-                  )}
-                  {props.page === 'showScheduleForAdvisor' && (
-                    <ShowScheduleByUrlForAdvisor />
-                  )}
-                  {props.page === 'invoice' && (
-                    <Invoice
-                      user={state.user}
-                      token={state.token}
-                      navigate={navigate}
-                    />
-                  )}
-                  {props.page === 'myCerts' && <MyCerts navigate={navigate} />}
-                  {props.page === 'validateCert' &&
-                    params.certId !== undefined && (
-                      <CheckCert navigate={navigate} />
-                    )}
+
                   {props.page === 'buy' && (
                     <Buy
                       user={state.user}
@@ -522,13 +420,13 @@ const WebStructue = props => {
                   {props.page === 'schoolQuiz' && (
                     <MyQuizzes navigate={navigate} />
                   )}
-                  {props.page === 'schoolHW' && (
-                    <StudentHWs navigate={navigate} />
-                  )}
                   {props.page === 'advisorQuiz' && (
                     <MyQuizzes advisor={true} navigate={navigate} />
                   )}
-                  {props.page === 'video_test' && <Video />}
+                  {props.page === 'video_test' && <VideoTest />}
+                  {props.page === 'video' && <Videos />}
+                  {props.page === 'videosTotalStats' && <VideosTotalStats />}
+                  {props.page === 'videoReport' && <VideoReport />}
                   {props.page === 'packages' &&
                     params.sessionId !== undefined && (
                       <SessionDetail navigate={navigate} />
@@ -567,13 +465,6 @@ const WebStructue = props => {
                   {props.page === 'allSchools' && (
                     <Schools navigate={navigate} />
                   )}
-                  {props.page === 'makeQuiz' && (
-                    <MakeQuiz
-                      user={state.user}
-                      token={state.token}
-                      navigate={navigate}
-                    />
-                  )}
                   {props.page === 'myCustomQuizzes' && (
                     <MyCustomQuizzes
                       user={state.user}
@@ -588,13 +479,7 @@ const WebStructue = props => {
                       navigate={navigate}
                     />
                   )}
-                  {props.page === 'mySchoolQuizzes' && (
-                    <MySchoolQuizzes navigate={navigate} />
-                  )}
-                  {props.page === 'mySchoolHWs' && (
-                    <MyHWs navigate={navigate} />
-                  )}
-                  {props.page === 'startHW' && <DoHW navigate={navigate} />}
+
                   {props.page === 'startQuiz' &&
                     params.quizMode === 'onlineStanding' && (
                       <RunOnlineStandingQuiz
@@ -624,9 +509,6 @@ const WebStructue = props => {
                         navigate={navigate}
                       />
                     )}
-                  {props.page === 'checkCert' && (
-                    <CheckCert navigate={navigate} />
-                  )}
                   {props.page === 'rankingList' && (
                     <RankingList navigate={navigate} />
                   )}
@@ -673,62 +555,11 @@ const WebStructue = props => {
                     />
                   )}
                   {props.page === 'spinner' && <SpinGift navigate={navigate} />}
-                  {props.page === 'psychology' && (
-                    <Psychology navigate={navigate} />
-                  )}
 
-                  {props.page === 'allTeaches' && (
-                    <TeachSchedules navigate={navigate} />
-                  )}
-                  {props.page === 'showAllTeachers' && (
-                    <AllTeachers navigate={navigate} />
-                  )}
-                  {props.page === 'myTeachSchedules' && (
-                    <MyTeachSchedule navigate={navigate} />
-                  )}
-                  {props.page === 'myTeachTransactions' && (
-                    <MyTeachTransactions navigate={navigate} />
-                  )}
-                  {props.page === 'myTeachRequests' && (
-                    <MyTeachRequests navigate={navigate} />
-                  )}
-                  {props.page === 'myTeachClasses' && (
-                    <MyTeachClasses navigate={navigate} />
-                  )}
-                  {props.page === 'myScheduleRequests' && (
-                    <MyScheduleRequests navigate={navigate} />
-                  )}
-                  {props.page === 'advisors' &&
-                    state.user !== undefined &&
-                    state.user !== null && <Advisors navigate={navigate} />}
-                  {props.page === 'advisors' &&
-                    (state.user === undefined || state.user === null) && (
-                      <AdvisorsBeforeLogin navigate={navigate} />
-                    )}
-                  {props.page === 'myAdvisor' && (
-                    <MyAdvisor navigate={navigate} />
-                  )}
-                  {props.page === 'myLifeStyle' && (
-                    <MyLifeStyle navigate={navigate} />
-                  )}
-                  {props.page === 'studentLifeStyle' && (
-                    <MyLifeStyle navigate={navigate} />
-                  )}
                   {props.page === 'studentProgress' && (
                     <Progress navigate={navigate} />
                   )}
-                  {props.page === 'mySchedules' && (
-                    <Schedule navigate={navigate} />
-                  )}
-                  {props.page === 'studentSchedules' && (
-                    <Schedule navigate={navigate} />
-                  )}
-                  {props.page === 'myFinancePlans' && (
-                    <MyFinancePlans navigate={navigate} />
-                  )}
-                  {props.page === 'myStudentRequests' && (
-                    <MyRequests navigate={navigate} />
-                  )}
+
                   {props.page === 'requestLogsForAdvisors' && (
                     <RequestLogsForAdvisors navigate={navigate} />
                   )}
@@ -738,9 +569,7 @@ const WebStructue = props => {
                   {props.page === 'copy-sessions' && (
                     <CopySessions navigate={navigate} />
                   )}
-                  {props.page === 'contents-teacher' && (
-                    <ContentsTeachers navigate={navigate} />
-                  )}
+                  {props.page === 'contents-teacher' && <ContentsTeachers />}
                   {props.page === 'adv-contents' && (
                     <Adv token={state.token} navigate={navigate} />
                   )}
@@ -837,6 +666,9 @@ const WebStructue = props => {
                     params.mode === 'examTags' && (
                       <ExamTags token={state.token} navigate={navigate} />
                     )}
+                  {props.page === 'adminPsychology' && (
+                    <PsychologyExams token={state.token} />
+                  )}
                   {props.page === 'questionReport' && (
                     <QuestionReport token={state.token} navigate={navigate} />
                   )}
@@ -968,15 +800,7 @@ const WebStructue = props => {
                         navigate={navigate}
                       />
                     )}
-                  {props.page === 'users' &&
-                    params.level &&
-                    params.level === 'school' && (
-                      <SchoolUsers
-                        token={state.token}
-                        user={state.user}
-                        navigate={navigate}
-                      />
-                    )}
+
                   {props.page === 'author' && (
                     <Author
                       token={state.token}
@@ -1027,21 +851,7 @@ const WebStructue = props => {
                         navigate={navigate}
                       />
                     )}
-                  {props.page === 'schoolUsers' && (
-                    <SchoolUsers
-                      token={state.token}
-                      user={state.user}
-                      navigate={navigate}
-                    />
-                  )}
-                  {props.page === 'manageStudent' && <ManageStudents />}
-                  {props.page === 'manageTeacher' && (
-                    <ManageTeachers
-                      token={state.token}
-                      user={state.user}
-                      navigate={navigate}
-                    />
-                  )}
+
                   {props.page === 'teachers' && (
                     <Teachers
                       token={state.token}

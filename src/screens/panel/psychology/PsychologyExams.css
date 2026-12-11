@@ -1,0 +1,171 @@
+.psy {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: #013243;
+  font-family: IRANSans, sans-serif;
+  font-size: 14px;
+  text-align: right;
+  line-height: 1.9;
+  box-sizing: border-box;
+}
+.psy :is(h2, h3, p, small, label, legend, input, textarea, select) {
+  font-family: IRANSans, sans-serif;
+}
+.psy h2,
+.psy h3 {
+  font-size: 16px;
+  margin: 12px 0;
+}
+.psy p {
+  margin: 8px 0;
+}
+.psy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 20px;
+}
+.psy article {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.psy article h2 {
+  min-height: 60px;
+  margin: 8px 0;
+}
+.psy article small {
+  margin-bottom: 12px;
+  color: #707070;
+}
+.psy article > .myBtn {
+  width: 100%;
+  margin-top: auto;
+}
+.psy .psy-exam-cover {
+  display: block;
+  width: calc(100% + 32px);
+  max-width: none;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  align-self: center;
+  margin: -16px -16px 16px;
+  border-radius: 9px 9px 0 0;
+}
+.psy article .exam-symbol {
+  margin-bottom: 8px;
+}
+.psy-question {
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  background: #fff;
+  padding: 16px;
+  margin: 20px 0;
+  min-width: 0;
+}
+.psy-question legend {
+  padding: 0 8px;
+  font-weight: bold;
+  max-width: 95%;
+  white-space: normal;
+}
+.psy-question label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+.psy-question label.chosen {
+  background: #ffefce;
+  border-color: #ffaa00;
+}
+.psy-question input {
+  accent-color: #ffaa00;
+  flex-shrink: 0;
+}
+.psy-actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.psy progress {
+  width: 100%;
+  accent-color: #ffaa00;
+}
+.psy-notice,
+.psy-error {
+  padding: 14px;
+  border-radius: 10px;
+  background: #ffefce;
+}
+.psy-error {
+  background: #fff0f0;
+  color: #8c2929;
+}
+.psy-result {
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+.psy-result dl > div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #e6e6e6;
+  padding: 10px;
+}
+.psy-result dd {
+  margin: 0;
+}
+.psy-manage {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.psy-settings-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 15px;
+}
+.psy-settings-fields label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.psy-settings-fields input[type='checkbox'] {
+  accent-color: #ffaa00;
+}
+.psy-settings-fields input[type='file'] {
+  display: block;
+  max-width: 100%;
+  margin: 10px 0;
+}
+.psy-settings-fields fieldset {
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  margin: 0;
+  padding: 15px;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .psy-grid {
+    gap: 15px;
+  }
+  .psy-question {
+    padding: 12px;
+  }
+}

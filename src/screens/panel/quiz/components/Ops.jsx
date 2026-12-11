@@ -15,13 +15,13 @@ import React, {useState} from 'react';
 import Translate from '../../../studentPanel/runQuiz/translate';
 import {showSuccess} from '@/services/utility';
 import UploadFile from '../../../../components/web/UploadFile.jsx';
-let timerVar;
 const Ops = props => {
   const useGlobalState = () => [
     React.useContext(quizContext),
     React.useContext(dispatchQuizContext),
   ];
   const [state, dispatch] = useGlobalState();
+  const timerVar = React.useRef();
   const [showUploadPane, setShowUploadPane] = useState(false);
   const [showLogPane, setShowLogPane] = useState(false);
   const downloadAnswerSheet = async () => {
@@ -70,11 +70,9 @@ const Ops = props => {
       ),
     ]).then(res => {
       props.setLoading(false);
-      if (res[0] !== null) {
-        state.selectedQuiz.visibility = !state.selectedQuiz.visibility;
+      if (res[0] != null) {
         dispatch({
-          selectedQuiz: state.selectedQuiz,
-          needUpdate: true,
+          savedQuiz: {id: state.selectedQuiz.id, generalMode: state.selectedQuiz.generalMode, visibility: !state.selectedQuiz.visibility},
         });
       }
     });
@@ -86,11 +84,31 @@ const Ops = props => {
   };
   const createTarazLocal = async () => {
     props.setLoading(true);
-    await createTaraz(
+    const result = await createTaraz(
       state.selectedQuiz.id,
       state.selectedQuiz.generalMode,
       props.token,
     );
+    if (result !== null) {
+      const quiz = {
+        ...state.selectedQuiz,
+        reportEpoch: (state.selectedQuiz.reportEpoch || 0) + 1,
+      };
+      [
+        'allKarname',
+        'ranking',
+        'answer_sheet',
+        'answer_sheets',
+        'cityReport',
+        'stateReport',
+        'genderReport',
+        'schoolReport',
+        'participantReport',
+        'karnameReport',
+        'A1Report',
+      ].forEach(key => delete quiz[key]);
+      dispatch({selectedQuiz: quiz, needUpdate: true});
+    }
     props.setLoading(false);
   };
   const changeMode = newMode => {
@@ -112,7 +130,7 @@ const Ops = props => {
         ),
       ]).then(res => {
         props.setLoading(false);
-        if (res[0] !== null) {
+        if (res[0] != null) {
           dispatch({
             selectedQuiz: res[0],
             needUpdate: true,
@@ -128,7 +146,7 @@ const Ops = props => {
   };
   const timer = React.useCallback(() => {
     if (state.selectedQuiz.cropped) return;
-    timerVar = setTimeout(() => {
+    timerVar.current = setTimeout(() => {
       props.setLoading(true);
       Promise.all([
         generalRequest(
@@ -144,23 +162,22 @@ const Ops = props => {
       ]).then(res => {
         props.setLoading(false);
         if (res[0] != null) {
-          state.selectedQuiz.logs = res[0].logs;
-          state.selectedQuiz.cropped = res[0].cropped;
           dispatch({
-            selectedQuiz: state.selectedQuiz,
+            selectedQuiz: {...state.selectedQuiz, logs: res[0].logs, cropped: res[0].cropped},
             needUpdate: true,
           });
         }
         if (res[0] == null || res[0].cropped) {
-          clearTimeout(timerVar);
+          clearTimeout(timerVar.current);
           return;
         }
         timer();
       });
-    }, [10000]);
+    }, 10000);
   }, [dispatch, props, state.selectedQuiz]);
   React.useEffect(() => {
     if (showLogPane) timer();
+    return () => clearTimeout(timerVar.current);
   }, [showLogPane, timer]);
   return (
     <>
@@ -401,7 +418,9 @@ const Ops = props => {
                         );
                       else
                         navigator.clipboard.writeText(
-                          BASE_SITE_NAME + 'buy/' + state.selectedQuiz.id,
+                          BASE_SITE_NAME +
+                            'buy/quiz/' +
+                            state.selectedQuiz.title.replaceAll(' ', '_'),
                         );
                       showSuccess('لینک کپی شد!');
                     }}
@@ -466,10 +485,8 @@ const Ops = props => {
           multi={false}
           setResult={res => {
             if (res) {
-              state.selectedQuiz.logs = undefined;
-              state.selectedQuiz.cropped = false;
               dispatch({
-                selectedQuiz: state.selectedQuiz,
+                selectedQuiz: {...state.selectedQuiz, logs: undefined, cropped: false},
               });
               showSuccess();
               setShowUploadPane(false);

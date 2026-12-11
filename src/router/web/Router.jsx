@@ -20,7 +20,17 @@ export default function WebRouter() {
       <Router>
         <Routes>
           {AdminRoutes}
-          <Route exact path="/" element={<WebStructue page="home" />} />
+          <Route
+            exact
+            path="/"
+            element={
+              state.token && state.token !== null ? (
+                <WebStructue page="dashboard" />
+              ) : (
+                <WebStructue page="login" />
+              )
+            }
+          />
           <Route path="dashboard" element={<WebStructue page="dashboard" />} />
           <Route
             path="buy/package/:packageId"
@@ -53,7 +63,6 @@ export default function WebRouter() {
             path="video_test/test"
             element={<WebStructue page="video_test" />}
           />
-          <Route path="makeQuiz" element={<WebStructue page="makeQuiz" />} />
           <Route
             path="financeHistory"
             element={<WebStructue page="financeHistory" />}
@@ -377,10 +386,6 @@ export default function WebRouter() {
             element={<WebStructue page="acceptInvite" />}
           />
           <Route path="/spinner/:id" element={<WebStructue page="spinner" />} />
-          <Route
-            path="/psychology"
-            element={<WebStructue page="psychology" />}
-          />
           <Route
             path="/rankingList"
             element={<WebStructue page="rankingList" />}

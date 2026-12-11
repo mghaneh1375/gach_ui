@@ -80,14 +80,13 @@ const Update = props => {
         '/' +
         state.selectedQuiz.id,
       props.token,
-      props.setLoading,
+      state.selectedQuiz.generalMode,
       'regular',
     );
-    if (result !== null) {
+    if (result != null) {
       data.id = state.selectedQuiz.id;
       dispatch({
-        selectedQuiz: data,
-        needUpdate: true,
+        savedQuiz: {...state.selectedQuiz, ...result, attaches: data.attaches ?? result.attaches},
       });
       props.setMode('list');
     }

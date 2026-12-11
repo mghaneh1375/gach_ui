@@ -103,7 +103,7 @@ const OpenQuiz = props => {
             setLoading={setLoading}
             setMode={setMode}
             token={props.token}
-            quizMode={params.mode}
+            quizMode={'open'}
             quizId={params.quizId}
             quizName={params.quizName}
           />
@@ -114,7 +114,7 @@ const OpenQuiz = props => {
             user={props.user}
             setMode={setMode}
             token={props.token}
-            quizMode={params.mode}
+            quizMode={'open'}
             quizId={params.quizId}
             studentId={params.studentId}
           />

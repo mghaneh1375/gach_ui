@@ -25,7 +25,11 @@ import UserTinyPic from '../../../../components/web/largeScreen/UserTinyPic.jsx'
 import AttachBox from './show/attachBox/AttachBox.jsx';
 import {generalRequest} from '@/api/utility';
 import {routes} from '@/api/apiRoutes';
+import {useTheme} from 'styled-components';
 function Create(props) {
+  const theme = useTheme();
+  const sending = React.useRef(false);
+  const [fieldErrors, setFieldErrors] = useState({});
   const [showSearchUser, setShowSearchUser] = useState(false);
   const [foundUser, setFoundUser] = useState();
   const [section, setSection] = useState('');
@@ -135,12 +139,23 @@ function Create(props) {
   };
   const allStyle = {
     maxWidth: '100%',
-    border: 'none',
-    backgroundColor: '#F1F1F1',
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: theme.colors.base_500,
+    borderRadius: 8,
+    backgroundColor: theme.colors.background.modal,
     height: 50,
     padding: 5,
   };
   const send = async () => {
+    if (sending.current) return;
+    const missing = {};
+    if (!title.trim()) missing.title = 'لطفاً عنوان تیکت را وارد کنید';
+    if (!desc.trim()) missing.description = 'لطفاً توضیحات تیکت را وارد کنید';
+    if (!priority) missing.priority = 'لطفاً اولویت تیکت را انتخاب کنید';
+    if (!section) missing.section = 'لطفاً بخش مربوط به تیکت را انتخاب کنید';
+    setFieldErrors(missing);
+    if (Object.keys(missing).length) return;
     if (props.isAdmin && (foundUser === undefined || foundUser.length === 0)) {
       setErr(commonTranslator.pleaseFillAllFields);
       return;
@@ -153,45 +168,51 @@ function Create(props) {
       showError('لطفا دانش آموز را تعیین کنید');
       return;
     }
+    sending.current = true;
     props.setLoading(true);
-    const data = {
-      title: title,
-      description: desc,
-      section: section,
-      priority: priority,
-      userId: props.isAdmin ? foundUser[0].id : undefined,
-    };
-    if (section === 'advisor') {
-      if (props.isAdvisor) data.userId = student;
-      else data.advisorId = advisor;
-    }
-    if (refId !== undefined) {
-      if (refId.indexOf('_') !== -1) {
-        const tmp = refId.split('_');
-        data.refId = tmp[1];
-        data.additional = tmp[0];
-      } else data.refId = refId;
-    }
-    let res = await submit(data, props.token);
-    if (res === null || res === undefined) {
-      props.setLoading(false);
-      return;
-    }
-    const files = [];
-    if (filesContent.length > 0) {
-      for (let i = 0; i < filesContent.length; i++) {
-        const fileRes = await addFile(props.token, filesContent[i], res.id);
-        if (fileRes !== null) files.push(fileRes);
+    try {
+      const data = {
+        title: title,
+        description: desc,
+        section: section,
+        priority: priority,
+        userId: props.isAdmin ? foundUser[0].id : undefined,
+      };
+      if (section === 'advisor') {
+        if (props.isAdvisor) data.userId = student;
+        else data.advisorId = advisor;
       }
+      if (refId !== undefined) {
+        if (refId.indexOf('_') !== -1) {
+          const tmp = refId.split('_');
+          data.refId = tmp[1];
+          data.additional = tmp[0];
+        } else data.refId = refId;
+      }
+      let res = await submit(data, props.token);
+      if (res === null || res === undefined) {
+        return;
+      }
+      const files = [];
+      if (filesContent.length > 0) {
+        for (let i = 0; i < filesContent.length; i++) {
+          const fileRes = await addFile(props.token, filesContent[i], res.id);
+          if (fileRes !== null) files.push(fileRes);
+        }
+      }
+      if (!props.isAdmin && !props.isAdvisor)
+        res = await finalize(res.id, props.token);
+      if (res != null) {
+        if (props.isAdmin && res.chats?.[0]) res.chats[0].files = files;
+        props.addTicket(res);
+        props.setMode('list');
+      }
+    } catch (failure) {
+      showError(commonTranslator.opErr);
+    } finally {
+      sending.current = false;
+      props.setLoading(false);
     }
-    if (!props.isAdmin && !props.isAdvisor)
-      res = await finalize(res.id, props.token);
-    if (res !== null) {
-      if (props.isAdmin) res.chats[0].files = files;
-      props.addTicket(res);
-      props.setMode('list');
-    }
-    props.setLoading(false);
   };
   const [refId, setRefId] = useState();
   const [refs, setRefs] = useState();
@@ -241,6 +262,7 @@ function Create(props) {
         <PhoneView
           style={{
             gap: 15,
+            alignItems: 'center',
           }}>
           <JustBottomBorderSelect
             setter={setPriority}
@@ -249,6 +271,7 @@ function Create(props) {
             placeholder={translator.priority}
             subText={translator.priority}
           />
+          {fieldErrors.priority && <ErrorText text={fieldErrors.priority} />}
           <JustBottomBorderSelect
             setter={setSection}
             values={sectionKeyVals}
@@ -256,6 +279,7 @@ function Create(props) {
             placeholder={translator.section}
             subText={translator.section}
           />
+          {fieldErrors.section && <ErrorText text={fieldErrors.section} />}
           {section === 'advisor' && myAdvisors !== undefined && (
             <JustBottomBorderSelect
               setter={setAdvisor}
@@ -299,6 +323,7 @@ function Create(props) {
           }}
           style={allStyle}
         />
+        {fieldErrors.title && <ErrorText text={fieldErrors.title} />}
         <CommonTextInput
           multiline={true}
           placeholder={translator.desc}
@@ -314,6 +339,9 @@ function Create(props) {
             height: 200,
           }}
         />
+        {fieldErrors.description && (
+          <ErrorText text={fieldErrors.description} />
+        )}
         {err !== undefined && <ErrorText text={err} />}
       </CommonWebBox>
       <CommonWebBox>

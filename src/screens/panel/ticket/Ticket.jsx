@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {useLocation} from 'react-router';
 import {globalStateContext, dispatchStateContext} from '@/App.jsx';
-import {addItem, editItem, isUserEditorAccess} from '@/services/utility';
+import {editItem, isUserEditorAccess} from '@/services/utility';
 import {MyView} from '@/styles';
 import ChangeLevel from './components/ChangeLevel.jsx';
 import Create from './components/Create.jsx';
@@ -80,7 +80,9 @@ function Ticket(props) {
           setMode={setMode}
           setLoading={setLoading}
           isAdmin={isAdmin}
-          addTicket={newTicket => addItem(tickets, setTickets, newTicket)}
+          addTicket={newTicket =>
+            setTickets(items => [newTicket, ...(items || [])])
+          }
           token={state.token}
         />
       )}
